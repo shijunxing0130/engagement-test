@@ -6,6 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Firebase Engagement Time 测试</title>
 
+    <!-- Google tag (gtag.js) - 全局 Debug 模式 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7SW314MM2T"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        // 开启全局 Debug 模式，所有事件都会发送到 DebugView
+        gtag('config', 'G-7SW314MM2T', { 'debug_mode': true });
+    </script>
+
     <style>
         * {
             margin: 0;
@@ -232,7 +242,8 @@
                 logEvent(analytics, eventName, {
                     ...params,
                     session_id: sessionId,
-                    page_time_ms: Date.now() - pageLoadTime
+                    page_time_ms: Date.now() - pageLoadTime,
+                    debug_mode: true  // 开启调试模式
                 });
                 addLog(`✅ ${eventName}`, true);
             } catch (e) {
