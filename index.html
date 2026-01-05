@@ -344,7 +344,32 @@
         // 初始日志
         addLog('📱 页面已加载');
         addLog(`📋 visibilityState: ${document.visibilityState}`);
+
+        // 环境诊断
+        const ua = navigator.userAgent;
+        const isWebView = ua.includes('wv') || ua.includes('WebView') ||
+            (ua.includes('Android') && !ua.includes('Chrome'));
+        addLog(`📱 环境: ${isWebView ? 'WebView' : '浏览器'}`);
+        addLog(`🍪 Cookie 启用: ${navigator.cookieEnabled}`);
+        addLog(`💾 localStorage: ${typeof localStorage !== 'undefined' ? '可用' : '不可用'}`);
+
+        // 检查 gtag 是否可用
+        setTimeout(() => {
+            if (typeof gtag === 'function') {
+                addLog('✅ gtag 函数可用');
+            } else {
+                addLog('❌ gtag 函数不可用！可能被 WebView 阻止');
+            }
+
+            // 检查 dataLayer
+            if (window.dataLayer && window.dataLayer.length > 0) {
+                addLog(`✅ dataLayer 有 ${window.dataLayer.length} 条数据`);
+            } else {
+                addLog('⚠️ dataLayer 为空或不存在');
+            }
+        }, 2000);
     </script>
+
 </body>
 
 </html>
