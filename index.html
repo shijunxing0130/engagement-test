@@ -239,11 +239,17 @@
                 return;
             }
             try {
+                const ua = navigator.userAgent;
+                const isWebView = ua.includes('wv') || ua.includes('WebView') ||
+                    (ua.includes('Android') && !ua.includes('Chrome'));
+
                 logEvent(analytics, eventName, {
                     ...params,
                     session_id: sessionId,
                     page_time_ms: Date.now() - pageLoadTime,
-                    debug_mode: true  // 开启调试模式
+                    user_agent: ua.substring(0, 100),  // 截取前100字符，避免过长
+                    is_webview: isWebView,
+                    debug_mode: true
                 });
                 addLog(`✅ ${eventName}`, true);
             } catch (e) {
